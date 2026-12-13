@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-alt: #f8faff;
+  --border: #e6ebf4;
+  --text: #172033;
+  --text-muted: #7c879b;
+  --accent: #554ce8;
+  --accent-soft: #efefff;
+  --shadow: 0 4px 16px rgba(23, 32, 51, 0.05);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1422;
+  --surface: #161f33;
+  --surface-alt: #1d2740;
+  --border: #27334f;
+  --text: #eef3ff;
+  --text-muted: #98a5be;
+  --accent: #736bff;
+  --accent-soft: rgba(115, 107, 255, 0.16);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
