@@ -3,12 +3,17 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
+const DAY_RANK = {
+  Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6
+};
+
 export default function ManageTimetable({
   entries, conflicts, onEdit, onDelete, onAdd, onClearAll
 }) {
   const [search, setSearch] = useState('');
   const [dayFilter, setDayFilter] = useState('ALL');
   const [typeFilter, setTypeFilter] = useState('ALL');
+  const [sortBy, setSortBy] = useState('schedule');
 
   const conflictIds = useMemo(() => {
     const set = new Set();
@@ -19,14 +24,25 @@ export default function ManageTimetable({
     return set;
   }, [conflicts]);
 
-  const filtered = useMemo(() => entries.filter(e => {
-    const text = [e.teacher, e.subject, e.day, e.room, e.section, e.courseType, e.notes]
-      .join(' ').toLowerCase();
-    const matchesSearch = text.includes(search.toLowerCase());
-    const matchesDay = dayFilter === 'ALL' || e.day === dayFilter;
-    const matchesType = typeFilter === 'ALL' || (e.courseType || 'LECTURE') === typeFilter;
-    return matchesSearch && matchesDay && matchesType;
-  }), [entries, search, dayFilter, typeFilter]);
+  const filtered = useMemo(() => {
+    const list = entries.filter(e => {
+      const text = [e.teacher, e.subject, e.day, e.room, e.section, e.courseType, e.notes]
+        .join(' ').toLowerCase();
+      const matchesSearch = text.includes(search.toLowerCase());
+      const matchesDay = dayFilter === 'ALL' || e.day === dayFilter;
+      const matchesType = typeFilter === 'ALL' || (e.courseType || 'LECTURE') === typeFilter;
+      return matchesSearch && matchesDay && matchesType;
+    });
+    return [...list].sort((a, b) => {
+      if (sortBy === 'subject') return (a.subject || '').localeCompare(b.subject || '');
+      if (sortBy === 'teacher') return (a.teacher || '').localeCompare(b.teacher || '');
+      if (sortBy === 'room') return (a.room || '').localeCompare(b.room || '');
+      if (sortBy === 'id') return (a.id || 0) - (b.id || 0);
+      const dayDiff = (DAY_RANK[a.day] || 99) - (DAY_RANK[b.day] || 99);
+      if (dayDiff !== 0) return dayDiff;
+      return (a.startTime || '').localeCompare(b.startTime || '');
+    });
+  }, [entries, search, dayFilter, typeFilter, sortBy]);
 
   return (
     <div className="manage-page">
@@ -66,6 +82,13 @@ export default function ManageTimetable({
               <option value="LAB">Lab</option>
               <option value="TUTORIAL">Tutorial</option>
               <option value="SEMINAR">Seminar</option>
+            </select>
+            <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="compact-select" aria-label="Sort entries">
+              <option value="schedule">Sort: Schedule</option>
+              <option value="subject">Sort: Subject</option>
+              <option value="teacher">Sort: Teacher</option>
+              <option value="room">Sort: Room</option>
+              <option value="id">Sort: ID</option>
             </select>
             <div className="search-box">
               <Search size={17} />

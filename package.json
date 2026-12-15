@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node dev.mjs",
-    "dev:backend": "npm --prefix backend run dev",
+    "dev:backend": "node dev.mjs --backend-only",
     "dev:frontend": "npm --prefix frontend run dev",
-    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+    "gui": "node dev.mjs --gui",
+    "install:all": "npm --prefix frontend install"
   }
 }

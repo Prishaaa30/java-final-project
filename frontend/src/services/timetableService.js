@@ -18,6 +18,10 @@ async function request(url, options = {}) {
 }
 
 export const getAllTimetables = () => request(API);
+export const searchTimetables = (q = '', sortBy = 'schedule', order = 'asc') => {
+  const params = new URLSearchParams({ q, sortBy, order });
+  return request(`${API}/search?${params.toString()}`);
+};
 export const getStats = () => request(`${API}/stats`);
 export const addTimetable = (data) => request(API, { method: 'POST', body: JSON.stringify(data) });
 export const updateTimetable = (id, data) => request(`${API}/${id}`, { method: 'PUT', body: JSON.stringify(data) });

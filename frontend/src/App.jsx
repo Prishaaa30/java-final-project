@@ -212,9 +212,9 @@ export default function App() {
             <h2>{headerTitle}</h2>
           </div>
           <div className="top-right">
-            <div className="db-status-pill">
+            <div className="db-status-pill" title={dbInfo?.databaseProduct || 'JDBC Database'}>
               <span className={`online-dot ${dbInfo?.connected ? '' : 'offline'}`} />
-              {dbInfo?.connected ? `Online (${stats.totalEntries} classes)` : 'Backend Offline'}
+              {dbInfo?.connected ? `${dbInfo.engine || 'JDBC'} Online (${stats.totalEntries} classes)` : 'Backend Offline'}
             </div>
           </div>
         </header>
